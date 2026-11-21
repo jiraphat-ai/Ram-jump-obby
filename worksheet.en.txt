@@ -1,0 +1,17 @@
+1. How many platforms and gems will appear? What happens when the fox lands on the red mushroom? What happens when the timer reaches zero?
+
+My prediction / line evidence:
+
+Loop trace (platforms):
+  pass | platform[0] left | platform[1] top | platform[2] width
+  1    | 0 | 540 | 800
+  2    |   |     |
+  3    |   |     |
+
+Actual result:
+
+One rule I changed:
+
+Tester tried / observed difficulty / my revision:
+
+New exit task: platforms has 6 items. How many times does land_on run in one update? If the fox touches two gems in the same update, how many are collected, and why do we loop over gems[:]?

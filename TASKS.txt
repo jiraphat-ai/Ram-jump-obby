@@ -1,0 +1,33 @@
+LESSON 06 / บทเรียน
+Gem Run: one rule, many objects / ล่าอัญมณี: กติกาเดียว หลายสิ่ง
+
+CONCEPT
+a loop applies one rule to every item in a list
+ลูปใช้กติกาเดียวกับทุกตัวในลิสต์
+
+MODIFY
+Add one platform and one gem by adding a single item to each list. Predict first: do you need to change update() or draw()?
+เพิ่มแท่นหนึ่งแท่นและอัญมณีหนึ่งเม็ด โดยเพิ่มหนึ่งตัวในแต่ละลิสต์ ทำนายก่อน: ต้องแก้ update() หรือ draw() ไหม?
+
+MAKE
+Design a new route: add at least one platform and one gem by adding items to the lists only (no new if lines). Then playtest whether it can be finished in time, and set TIME_LIMIT using three timed attempts.
+ออกแบบเส้นทางใหม่: เพิ่มแท่นและอัญมณีอย่างน้อยอย่างละหนึ่ง โดยเพิ่มเฉพาะในลิสต์ (ไม่เพิ่มบรรทัด if) แล้วลองเล่นว่าจบทันเวลาไหม ตั้ง TIME_LIMIT จากการจับเวลาสามรอบ
+
+EXIT
+platforms has 6 items. How many times does land_on run in one update? If the fox touches two gems in the same update, how many are collected, and why do we loop over gems[:]?
+platforms มี 6 ตัว ในหนึ่งอัปเดต land_on ทำงานกี่ครั้ง? ถ้าจิ้งจอกแตะอัญมณีสองเม็ดในอัปเดตเดียว เก็บได้กี่เม็ด และทำไมต้องวนลูปบน gems[:]?
+
+BUILD ORDER / ลำดับเขียน
+1. Set starting variables; implement reset/load_level if present.
+2. Draw the scene using g.background(), g.picture(name,x,y,size) and g.text(text,x,y,size).
+3. Implement input/update(dt); dt is elapsed seconds. g.held(key) checks held arrow keys.
+4. Add the lesson mechanic; g.touching(x1,y1,x2,y2) checks 48×48 hitboxes.
+5. Test expected behaviour and restart. Carry forward YOUR earlier code where useful.
+เริ่มตัวแปรและรีเซ็ต วาดฉาก เขียนอินพุตและอัปเดต เพิ่มกติกาบทนี้ แล้วทดสอบเริ่มใหม่ นำโค้ดของตนจากบทก่อนมาใช้ได้
+
+CHECK YOUR WORK / ตรวจงาน
+The TODO comments in starter.py are numbered. After each one, run: python check_work.py (NEXT = still to do, PASS = works).
+TODO ใน starter.py มีหมายเลข ทำเสร็จแต่ละข้อให้รัน python check_work.py (NEXT = ยังต้องทำ PASS = ใช้ได้)
+
+Teacher projects contain the baseline used for prediction. Ask the teacher to display it; do not copy the finished solution into this project.
+ครูมีโค้ดอ้างอิงสำหรับคาดการณ์ ขอให้ครูแสดง ไม่คัดลอกเฉลยทั้งชุด
