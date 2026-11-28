@@ -1,0 +1,14 @@
+# Things Git should NOT save (copy this file into the project folder)
+
+# Python run environment: every computer builds its own (run.bat / run.sh)
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# System junk files
+.DS_Store
+Thumbs.db
+desktop.ini

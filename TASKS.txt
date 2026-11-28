@@ -1,21 +1,21 @@
-LESSON 06 / บทเรียน
-Gem Run: one rule, many objects / ล่าอัญมณี: กติกาเดียว หลายสิ่ง
+LESSON 07 / บทเรียน
+Beetle Patrol: predictable enemies / ด้วงลาดตระเวน: ศัตรูที่คาดเดาได้
 
 CONCEPT
-a loop applies one rule to every item in a list
-ลูปใช้กติกาเดียวกับทุกตัวในลิสต์
+a patrol moves at a steady speed and turns around at its edges
+การลาดตระเวนเคลื่อนที่ด้วยความเร็วคงที่และกลับตัวที่ขอบ
 
 MODIFY
-Add one platform and one gem by adding a single item to each list. Predict first: do you need to change update() or draw()?
-เพิ่มแท่นหนึ่งแท่นและอัญมณีหนึ่งเม็ด โดยเพิ่มหนึ่งตัวในแต่ละลิสต์ ทำนายก่อน: ต้องแก้ update() หรือ draw() ไหม?
+Give the floor beetle a shorter route by changing its right edge from 700 to 500. Predict first: where does it turn, and is the gem at x=760 now safer to reach?
+ให้ด้วงบนพื้นเดินระยะสั้นลง โดยเปลี่ยนขอบขวาจาก 700 เป็น 500 ทำนายก่อน: ด้วงกลับตัวที่ไหน และอัญมณีที่ x=760 ไปเก็บได้ปลอดภัยขึ้นไหม?
 
 MAKE
-Design a new route: add at least one platform and one gem by adding items to the lists only (no new if lines). Then playtest whether it can be finished in time, and set TIME_LIMIT using three timed attempts.
-ออกแบบเส้นทางใหม่: เพิ่มแท่นและอัญมณีอย่างน้อยอย่างละหนึ่ง โดยเพิ่มเฉพาะในลิสต์ (ไม่เพิ่มบรรทัด if) แล้วลองเล่นว่าจบทันเวลาไหม ตั้ง TIME_LIMIT จากการจับเวลาสามรอบ
+Design a fair beetle: choose its platform, edges and speed so a player can stomp it. Prove it with three attempts, recording how often a tester is caught from the side.
+ออกแบบด้วงที่ยุติธรรม: เลือกแท่น ขอบ และความเร็วให้ผู้เล่นเหยียบได้ พิสูจน์ด้วยการลองสามครั้ง บันทึกว่าผู้ทดสอบโดนชนจากด้านข้างบ่อยแค่ไหน
 
 EXIT
-platforms has 6 items. How many times does land_on run in one update? If the fox touches two gems in the same update, how many are collected, and why do we loop over gems[:]?
-platforms มี 6 ตัว ในหนึ่งอัปเดต land_on ทำงานกี่ครั้ง? ถ้าจิ้งจอกแตะอัญมณีสองเม็ดในอัปเดตเดียว เก็บได้กี่เม็ด และทำไมต้องวนลูปบน gems[:]?
+A beetle is [400, 518, 100, 250, 700]. Where is it after 0.5 seconds? Later it is at x=690 and dt=0.2: what are its x and speed after that update?
+ด้วงคือ [400, 518, 100, 250, 700] หลัง 0.5 วินาทีอยู่ที่ไหน? ต่อมาอยู่ที่ x=690 และ dt=0.2 หลังอัปเดตนั้น x และความเร็วเป็นเท่าไร?
 
 BUILD ORDER / ลำดับเขียน
 1. Set starting variables; implement reset/load_level if present.

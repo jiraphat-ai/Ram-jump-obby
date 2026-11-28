@@ -1,5 +1,5 @@
-# Game Designer · Lesson 06 · Gem Run
-# STUDENT VERSION: finish TODO 1-3, then run check_work.py.
+# Ram's Jump Obby · Sky Islands (Lessons 05–07 + 20-second timer)
+# Game Designer · Lesson 07 · Beetle Patrol, plus the head-bump fix and a 20 s countdown
 # Read before running. Left/Right run; Space or Up jumps; R resets; Esc quits.
 # studio.py handles the window and graphics; this file owns the game rules.
 import studio as g
@@ -7,16 +7,17 @@ import studio as g
 speed = 200          # pixels per second, left/right
 GRAVITY = 1200       # vy grows by this much every second
 JUMP_SPEED = -600    # negative = upwards (y grows downwards on screen)
-BOUNCE_SPEED = -900  # the mushroom pad launches much higher than a jump
-TIME_LIMIT = 40.0    # seconds to collect every gem
+STOMP_BOUNCE = -450  # a stomp bounces the fox back up
+FOX_HEIGHT = 64      # head-bump fix: feet are at y, the head is at y - 64
+PLATFORM_THICK = 20  # head-bump fix: a platform is about 20 px thick
+TIME_LIMIT = 20.0    # seconds to collect every gem and reach the flag
 
 FLOOR = 540
-PAD_X = 720          # bounce pad sits on the floor here
 FLAG = (40, 500)
 
 
 def reset():
-    global x, y, vy, on_ground, facing, run_time, score, state, time_left, platforms, gems
+    global x, y, vy, on_ground, facing, run_time, score, state, platforms, gems, beetles, time_left
     x, y = 110, FLOOR    # (x, y) is the fox's FEET
     vy = 0
     on_ground = True
@@ -25,12 +26,14 @@ def reset():
     score = 0
     state = 'play'
     time_left = TIME_LIMIT
-    # Each platform is (left, top, width). The floor is just a very wide platform.
-    platforms = [(0, FLOOR, 800), (100, 440, 150), (300, 350, 150),
-                 (500, 260, 150), (260, 170, 160), (620, 430, 120)]
-    # Each gem is (x, y), the centre of the gem.
-    gems = [(175, 400), (375, 310), (575, 220), (300, 130),
-            (380, 130), (680, 390), (720, 200), (470, 500)]
+    platforms = [(0, FLOOR, 800), (100, 440, 150), (320, 350, 180),
+                 (560, 260, 160), (300, 170, 160)]
+    gems = [(175, 400), (410, 310), (640, 220), (380, 130), (760, 500)]
+    # Each beetle is a LIST (not a tuple) because its x and speed change:
+    #          [x,   y,   speed, left edge, right edge]
+    beetles = [[400, 518, 100,   250,       700],    # on the floor
+               [430, 328, 60,    370,       490],    # on the middle platform
+               [600, 238, 80,    570,       710]]    # on the high platform
 
 reset()
 
@@ -58,13 +61,39 @@ def land_on(left, top, width, old_y):
         on_ground = True
 
 
+def bump_head(left, top, width, old_y):
+    """Head-bump fix (from Lesson 06): land_on in a mirror.
+    Going UP (vy < 0) and the HEAD crossed the platform's BOTTOM edge:
+    stop rising, so the fox cannot jump up through a platform."""
+    global y, vy
+    bottom = top + PLATFORM_THICK
+    old_head = old_y - FOX_HEIGHT
+    head = y - FOX_HEIGHT
+    if vy < 0 and left <= x <= left + width and old_head >= bottom >= head:
+        y = bottom + FOX_HEIGHT
+        vy = 0
+
+
+def patrol(beetle, dt):
+    """Walk at a steady speed; at either edge, stop exactly on it and turn around."""
+    beetle[0] = beetle[0] + beetle[2] * dt
+    if beetle[0] > beetle[4]:
+        beetle[0] = beetle[4]
+        beetle[2] = -abs(beetle[2])
+    elif beetle[0] < beetle[3]:
+        beetle[0] = beetle[3]
+        beetle[2] = abs(beetle[2])
+
+
 def update(dt):
     global x, y, vy, on_ground, facing, run_time, score, state, time_left
     if state != 'play':
         return
-    # TODO 3 · Countdown: take the elapsed time dt off time_left (never below 0).
-    #          When it reaches 0 the state becomes 'lose' and nothing else happens.
-
+    # Countdown (from Lesson 06): take dt off the clock, never below 0.
+    time_left = max(0, time_left - dt)
+    if time_left <= 0:
+        state = 'lose'
+        return
     if g.held('left'):
         x -= speed * dt
         facing = 'left'
@@ -77,21 +106,31 @@ def update(dt):
     old_y = y
     y = y + vy * dt
     on_ground = False
-    # TODO 1 · One rule, every platform: loop over the platforms list and
-    #          call land_on for each one with its left, top and width.
-
-    if on_ground and y == FLOOR and abs(x - PAD_X) < 30:
-        vy = BOUNCE_SPEED               # boing!
-        on_ground = False
+    for platform in platforms:
+        land_on(platform[0], platform[1], platform[2], old_y)
+        bump_head(platform[0], platform[1], platform[2], old_y)   # head-bump fix
 
     if g.held('left') or g.held('right'):
         run_time += dt
 
+    for beetle in beetles:
+        patrol(beetle, dt)
+
     fx, fy = player_centre()
-    # TODO 2 · Collect: every gem the fox touches leaves the list and scores 10.
-    #          Careful: removing from a list while looping over that same list
-    #          can skip an item. How can you loop safely?
-    if len(gems) == 0 and g.touching(fx, fy, FLAG[0], FLAG[1]):
+    for beetle in beetles[:]:
+        if g.touching(fx, fy, beetle[0], beetle[1]):
+            # Falling, with feet above the beetle's middle: a stomp!
+            if vy > 0 and y < beetle[1]:
+                beetles.remove(beetle)
+                score += 20
+                vy = STOMP_BOUNCE
+            else:
+                state = 'lose'
+    for gem in gems[:]:
+        if g.touching(fx, fy, gem[0], gem[1]):
+            gems.remove(gem)
+            score += 10
+    if len(gems) == 0 and state == 'play' and g.touching(fx, fy, FLAG[0], FLAG[1]):
         state = 'win'
 
 
@@ -107,18 +146,21 @@ def draw():
     g.background()
     for platform in platforms:
         g.platform(platform[0], platform[1], platform[2])
-    g.picture('bounce_pad', PAD_X, FLOOR - 18, 48)
     for gem in gems:
         g.picture('gem', gem[0], gem[1], 36)
+    for beetle in beetles:
+        g.picture('beetle', beetle[0], beetle[1], 48, flip=(beetle[2] < 0))
     if len(gems) == 0:
         g.picture('flag', FLAG[0], FLAG[1], 80)
     g.picture(fox_picture(), x, y - 32, 64, flip=(facing == 'left'))
     g.text('Score: ' + str(score) + ' | Gems left: ' + str(len(gems)) + ' | ' + state + ' | R resets', 24, 20)
-    g.text('Time: ' + str(round(time_left, 1)), 24, 50, 20)
+    g.text('Time: ' + str(round(time_left, 1)), 24, 50, 20, '#f8d348' if time_left < 5 else 'white')
     if state == 'win':
-        g.text('All gems home!', 320, 200, 32, '#f8d348')
-    if state == 'lose':
+        g.text('Patrol cleared!', 320, 200, 32, '#f8d348')
+    if state == 'lose' and time_left <= 0:
         g.text('Out of time, press R', 280, 200, 32, '#f8d348')
+    elif state == 'lose':
+        g.text('Ouch! Press R', 320, 200, 32, '#f8d348')
 
 
 if __name__ == '__main__':

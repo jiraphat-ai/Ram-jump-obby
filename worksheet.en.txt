@@ -1,12 +1,13 @@
-1. How many platforms and gems will appear? What happens when the fox lands on the red mushroom? What happens when the timer reaches zero?
+1. The floor beetle starts at x=400 moving at +100 pixels per second. What happens when it reaches x=700, and later x=250? What happens if the fox walks into it, and what if the fox lands on it?
 
 My prediction / line evidence:
 
-Loop trace (platforms):
-  pass | platform[0] left | platform[1] top | platform[2] width
-  1    | 0 | 540 | 800
-  2    |   |     |
-  3    |   |     |
+Patrol trace (dt = 0.2, edges 250..700):
+  update | x | speed
+  0      | 660 | +100
+  1      |     |
+  2      |     |
+  3      |     |
 
 Actual result:
 
@@ -14,4 +15,4 @@ One rule I changed:
 
 Tester tried / observed difficulty / my revision:
 
-New exit task: platforms has 6 items. How many times does land_on run in one update? If the fox touches two gems in the same update, how many are collected, and why do we loop over gems[:]?
+New exit task: A beetle is [400, 518, 100, 250, 700]. Where is it after 0.5 seconds? Later it is at x=690 and dt=0.2: what are its x and speed after that update?
