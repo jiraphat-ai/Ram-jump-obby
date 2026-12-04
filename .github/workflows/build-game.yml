@@ -58,6 +58,14 @@ jobs:
             --add-data "images:images" --add-data "fonts:fonts" starter.py
           ditto -c -k --keepParent dist/RamJumpObby.app "${{ matrix.file }}"
 
+      - name: Smoke test the built app (it crashes if fonts/images are not bundled)
+        env:
+          SDL_VIDEODRIVER: dummy
+          SPARK_SMOKE_FRAMES: '60'
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then ./"${{ matrix.file }}"; else ./dist/RamJumpObby.app/Contents/MacOS/RamJumpObby; fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.file }}

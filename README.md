@@ -2,6 +2,8 @@
 
 > โคลนเกม · ติดตั้ง Python + VS Code · ตั้งห้อง .venv · ส่งเกมขึ้น GitHub ของตัวเอง
 
+🎮 **เล่นเลยไม่ต้องติดตั้ง:** [ดาวน์โหลดเกม (Windows .exe / Mac .app)](https://github.com/jiraphat-ai/Ram-jump-obby/releases/latest)
+
 📄 ฉบับพิมพ์: [PDF](docs/MAC-GUIDE.th.pdf) · [Word](docs/MAC-GUIDE.th.docx)
 
 คู่มือนี้พาทำทีละขั้นบน **Mac** ตั้งแต่สมัคร GitHub จนเอาเกม **Ram’s Jump Obby** (จิ้งจอกเก็บอัญมณี เหยียบด้วง ภายใน **20 วินาที**) มาเล่นและแก้ในเครื่องตัวเอง แล้วส่งขึ้น GitHub ของตัวเอง
@@ -11,6 +13,7 @@
 
 | ขั้น | ทำอะไร | ใครทำ | เวลา |
 |---|---|---|---|
+| ทางลัด | ดาวน์โหลดเกมสำเร็จรูป เล่นเลย | น้อง + 👨‍👩‍👦 | 3 นาที |
 | 1 | สมัคร GitHub | 👨‍👩‍👦 ผู้ใหญ่ + น้อง | 10 นาที |
 | 2 | ติดตั้ง Python 3.12 | 👨‍👩‍👦 ผู้ใหญ่ใส่รหัสเครื่อง | 5 นาที |
 | 3 | ติดตั้ง Git | น้อง | 5–15 นาที |
@@ -31,6 +34,25 @@
 - คัดลอกจากคู่มือไปวางได้ (⌘C แล้ว ⌘V)
 - ตอน Terminal ถามรหัสผ่านเครื่อง จะ **ไม่เห็นตัวอักษรขึ้น** เป็นเรื่องปกติ พิมพ์แล้วกด Enter ได้เลย
 
+## ทางลัด · เล่นเลยไม่ต้องติดตั้ง 🎮
+
+อยากเล่นเกมอย่างเดียว ยังไม่แก้โค้ด? ดาวน์โหลดตัวเกมสำเร็จรูปได้เลย **ไม่ต้องติดตั้ง Python** (ถ้าอยากแก้โค้ดและส่งขึ้น GitHub ให้ทำขั้นที่ 1–9 ข้างล่าง)
+
+1. เปิด Safari เข้า **github.com/jiraphat-ai/Ram-jump-obby/releases/latest**
+2. ดูว่า Mac ใช้ชิปอะไร: กดโลโก้ **Apple มุมซ้ายบน → About This Mac** ดูบรรทัด **Chip**
+3. ชิปขึ้นต้นว่า **Apple M** (M1, M2, M3, M4) → ดาวน์โหลด `RamJumpObby-Mac-AppleSilicon.zip` · ถ้าเป็น **Intel** → ดาวน์โหลด `RamJumpObby-Mac-Intel.zip`
+4. ดับเบิลคลิกไฟล์ `.zip` ในโฟลเดอร์ Downloads จะได้ **RamJumpObby** แล้วลากไปไว้ใน **Applications**
+5. ดับเบิลคลิก RamJumpObby ครั้งแรก Mac จะบอกว่าเปิดไม่ได้ (เพราะไม่ได้มาจาก App Store) กด **Done**
+6. 👨‍👩‍👦 เปิด **System Settings → Privacy & Security** เลื่อนลงล่างสุด เจอ “RamJumpObby was blocked” กด **Open Anyway** แล้วผู้ใหญ่ใส่รหัสเครื่อง
+7. ดับเบิลคลิกอีกครั้ง กด **Open** เล่นได้เลย! ครั้งต่อไปเปิดได้ทันที
+
+![เปิดครั้งแรก: System Settings → Privacy & Security → Open Anyway](docs/img/open-anyway.png)
+*เปิดครั้งแรก: System Settings → Privacy & Security → Open Anyway*
+
+> 💡 macOS รุ่นเก่า (ก่อน 15 Sequoia) ทำง่ายกว่า: **คลิกขวา** ที่ RamJumpObby → **Open** → **Open**
+
+> 💡 เครื่อง **Windows**: ดาวน์โหลด `RamJumpObby-Windows.exe` แล้วดับเบิลคลิก ถ้าขึ้น *Windows protected your PC* กด **More info → Run anyway**
+
 ## ขั้นที่ 1 · สมัคร GitHub 👨‍👩‍👦
 
 **GitHub** คือเว็บไซต์รับฝากโปรเจกต์ เหมือนตู้เก็บของบนอินเทอร์เน็ต คอมพังงานก็ไม่หาย
@@ -45,7 +67,7 @@
 ![หน้าสมัคร GitHub: ผู้ใหญ่กรอกอีเมลกับรหัสผ่าน น้องช่วยคิดชื่อผู้ใช้](docs/img/signup.png)
 *หน้าสมัคร GitHub: ผู้ใหญ่กรอกอีเมลกับรหัสผ่าน น้องช่วยคิดชื่อผู้ใช้*
 
-> 💡 เก็บอีเมลแบบซ่อนไว้: เข้า **Settings → Emails** ติ๊ก **Keep my email addresses private** แล้วจดอีเมลที่ลงท้าย `@users.noreply.github.com` ไว้ใช้ในขั้นที่ 7
+> 💡 เก็บอีเมลแบบซ่อนไว้: เข้า **Settings → Emails** ติ๊ก **Keep my email addresses private** แล้วจดอีเมลที่ลงท้าย `@users.noreply.github.com` ไว้ใช้ในขั้นที่ 8
 
 ## ขั้นที่ 2 · ติดตั้ง Python 3.12 👨‍👩‍👦
 
@@ -265,12 +287,14 @@ git push
 | ลืม -m แล้วจอแปลก ๆ | กด Esc พิมพ์ `:q!` แล้ว Enter แล้วสั่งใหม่พร้อม -m |
 | เกมขึ้นกล่องแดงแทนรูป | โฟลเดอร์ images หาย → clone ใหม่ หรือ `git restore images` |
 | เกมแพ้ทันทีตอนเริ่ม | เช็กว่า TIME_LIMIT ไม่ใช่ 0 ใน starter.py |
+| RamJumpObby “can’t be opened” | ทำทางลัดข้อ 6: Privacy & Security → Open Anyway |
+| RamJumpObby “is damaged” | ลบแล้วดาวน์โหลดใหม่ ถ้ายังไม่หาย ใช้ขั้นที่ 1–7 แทน |
 
 ยังไม่หาย: ถ่ายรูปหน้าจอ (**⌘ + Shift + 4** แล้วลากคลุม) **ทั้งข้อความ error** ส่งให้พี่ 📸
 
 ### 🔒 กติกาความปลอดภัย
 
-- repository ตั้งเป็น **Private** อย่าเปลี่ยนเป็น Public (มีไฟล์ของคอร์ส Spark)
+- repository ของตัวเองตั้งเป็น **Private** อย่าเปลี่ยนเป็น Public (มีไฟล์ของคอร์ส Spark)
 - ไม่ใส่ชื่อจริง ที่อยู่ โรงเรียน หรือรูปตัวเองในโปรเจกต์
 - น้องไม่ต้องรู้รหัสผ่าน GitHub ผู้ใหญ่ล็อกอินให้ครั้งเดียว เครื่องจะจำไว้
 - ห้ามส่ง `.venv` ขึ้น GitHub (`.gitignore` กันไว้ให้แล้ว)
