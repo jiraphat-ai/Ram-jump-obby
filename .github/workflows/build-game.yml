@@ -1,0 +1,85 @@
+# Builds the game as a double-click app (no Python needed):
+#   Windows -> RamJumpObby-Windows.exe
+#   Mac     -> RamJumpObby-Mac-AppleSilicon.zip (M1/M2/M3/M4) and RamJumpObby-Mac-Intel.zip
+# Runs when a tag like v1.0.0 is pushed (and attaches the files to a GitHub Release),
+# or by hand from the Actions tab (files appear under the run's Artifacts).
+name: Build game apps
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            file: RamJumpObby-Windows.exe
+          - os: macos-latest
+            file: RamJumpObby-Mac-AppleSilicon.zip
+          - os: macos-15-intel
+            file: RamJumpObby-Mac-Intel.zip
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install pygame-ce and PyInstaller
+        run: python -m pip install -r requirements.txt pyinstaller==6.22.3
+
+      - name: Smoke test (game starts and runs 60 frames)
+        env:
+          SDL_VIDEODRIVER: dummy
+          SPARK_SMOKE_FRAMES: '60'
+        run: python starter.py
+
+      - name: Build Windows exe
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name RamJumpObby `
+            --add-data "images;images" --add-data "fonts;fonts" starter.py
+          Move-Item dist/RamJumpObby.exe "${{ matrix.file }}"
+
+      - name: Build Mac app
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --noconfirm --windowed --name RamJumpObby \
+            --osx-bundle-identifier com.ram.jumpobby \
+            --add-data "images:images" --add-data "fonts:fonts" starter.py
+          ditto -c -k --keepParent dist/RamJumpObby.app "${{ matrix.file }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.file }}
+          path: ${{ matrix.file }}
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Ram's Jump Obby ${{ github.ref_name }}
+          body: |
+            ดาวน์โหลดแล้วเปิดเล่นได้เลย ไม่ต้องติดตั้ง Python
+            - Windows: RamJumpObby-Windows.exe
+            - Mac ชิป Apple (M1/M2/M3/M4): RamJumpObby-Mac-AppleSilicon.zip
+            - Mac ชิป Intel: RamJumpObby-Mac-Intel.zip
+            วิธีเปิดครั้งแรก ดู README หัวข้อ "เล่นเลยไม่ต้องติดตั้ง"
+          files: out/*
